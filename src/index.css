@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-space: #050507;
+    --bg-card: #0c0b0e;
+    --accent-orange: #ff4d00;
+    --accent-amber: #ff9500;
+    --accent-gold: #ffb74d;
+  }
+
+  body {
+    background-color: var(--bg-space);
+    color: #ffffff;
+    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-pixel {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.font-cyber {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+.font-fun {
+  font-family: 'Fredoka', sans-serif;
+}
+
+/* Hero cyber-ember title gradients */
+.title-gradient-ember {
+  background: linear-gradient(180deg, #ffffff 0%, #fff0e6 55%, #ffb380 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 0 #2b0b00) drop-shadow(0 0 28px rgba(255, 77, 0, 0.4));
+}
+
+.title-gradient-gold {
+  background: linear-gradient(180deg, #ffe299 0%, #ff9500 55%, #ff4d00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 5px 0 #290c00) drop-shadow(0 0 24px rgba(255, 149, 0, 0.35));
+}
+
+/* Hazard diagonal stripes from poster */
+.hazard-stripes {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    #ff4d00,
+    #ff4d00 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Cyber chamfered HUD card */
+.cyber-hud-card {
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+/* Subtle circuit/grid overlay */
+.arcade-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 77, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 77, 0, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Spider-Verse stepped frame-by-frame dimensional glitch */
+@keyframes spiderJitter {
+  0%   { transform: translate(0, 0) skewX(0deg) scale(1); }
+  20%  { transform: translate(-5px, 2px) skewX(-16deg) scaleY(1.14); }
+  40%  { transform: translate(6px, -3px) skewX(14deg) scaleX(1.12); }
+  60%  { transform: translate(-4px, -2px) skewX(-10deg) scale(0.94, 1.12); }
+  80%  { transform: translate(4px, 3px) skewX(18deg) scale(1.08, 0.9); }
+  100% { transform: translate(0, 0) skewX(0deg) scale(1); }
+}
+
+@keyframes spiderSliceTop {
+  0%   { transform: translate(-9px, -3px) skewX(-22deg); }
+  25%  { transform: translate(11px, 2px) skewX(18deg); }
+  50%  { transform: translate(-7px, 4px) skewX(-14deg); }
+  75%  { transform: translate(9px, -4px) skewX(24deg); }
+  100% { transform: translate(-6px, 0px) skewX(-12deg); }
+}
+
+@keyframes spiderSliceBot {
+  0%   { transform: translate(10px, 3px) skewX(20deg); }
+  25%  { transform: translate(-11px, -2px) skewX(-18deg); }
+  50%  { transform: translate(8px, -4px) skewX(16deg); }
+  75%  { transform: translate(-9px, 3px) skewX(-22deg); }
+  100% { transform: translate(6px, 0px) skewX(12deg); }
+}
+
+.spider-glitch-main {
+  animation: spiderJitter 0.24s steps(1, end) infinite;
+}
+
+.spider-slice-top {
+  clip-path: inset(0 0 56% 0);
+  animation: spiderSliceTop 0.22s steps(1, end) infinite;
+}
+
+.spider-slice-mid {
+  clip-path: inset(38% 0 34% 0);
+  animation: spiderJitter 0.18s steps(1, end) infinite reverse;
+}
+
+.spider-slice-bot {
+  clip-path: inset(62% 0 0 0);
+  animation: spiderSliceBot 0.22s steps(1, end) infinite;
+}
+
+/* Old CRT TV Screen Button Animation */
+@keyframes crtScanRoll {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 12px; }
+}
+
+@keyframes crtRefreshBeam {
+  0%   { transform: translateY(-130%); opacity: 0; }
+  20%  { opacity: 0.45; }
+  80%  { opacity: 0.45; }
+  100% { transform: translateY(230%); opacity: 0; }
+}
+
+@keyframes crtFlicker {
+  0%, 100% { opacity: 1; }
+  48%      { opacity: 0.97; }
+  50%      { opacity: 0.91; }
+  52%      { opacity: 0.99; }
+  82%      { opacity: 0.95; }
+}
+
+.crt-tv-btn {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.65);
+  animation: crtFlicker 3.2s infinite;
+}
+
+.crt-tv-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.34) 0px,
+    rgba(0, 0, 0, 0.34) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  background-size: 100% 6px;
+  animation: crtScanRoll 0.45s linear infinite;
+}
+
+.crt-tv-beam {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    transparent 100%
+  );
+  animation: crtRefreshBeam 2.4s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e180f;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff4d00;
+}

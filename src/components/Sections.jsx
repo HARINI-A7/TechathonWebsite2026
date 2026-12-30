@@ -12,6 +12,7 @@ import { soundEngine } from '../utils/soundEngine';
 import ArcadeGameSection from './ArcadeGameSection';
 import CrtRegisterButton from './CrtRegisterButton';
 import FlipCard from './FlipCard';
+import SponsorsStripSection from './SponsorsStripSection';
 import TcgCardFront from './TcgCardFront';
 
 function SectionHeader({ num, title, subtitle }) {
@@ -290,26 +291,7 @@ export default function Sections({ onSelectEvent }) {
       </section>
 
       {/* 05. SPONSORS */}
-      <section id="sponsors" className="scroll-mt-24 mx-auto max-w-5xl px-4 sm:px-6">
-        <SectionHeader
-          num="05"
-          title="ORGANIZERS & PARTNERS"
-          subtitle="POWERING TECHATHON"
-        />
-
-        <div className="grid grid-cols-2 gap-y-8 gap-x-6 sm:grid-cols-3 text-center">
-          {EVENT_CONFIG.sponsors.map((sponsor) => (
-            <div key={sponsor.name} className="py-2">
-              <span className="block font-pixel text-[10px] sm:text-xs text-white">
-                {sponsor.name}
-              </span>
-              <span className="mt-2 block font-mono-tech text-[10px] tracking-widest text-[#ff9500]">
-                {sponsor.tier}
-              </span>
-            </div>
-          ))}
-        </div>
-      </section>
+      <SponsorsStripSection />
 
       {/* 06. FAQ */}
       <section id="faq" className="scroll-mt-24 mx-auto max-w-3xl px-4 sm:px-6">

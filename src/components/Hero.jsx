@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
 import { Award, Building2, Clock, Gamepad2 } from 'lucide-react';
 import { EVENT_CONFIG } from '../config/eventConfig';
-import { soundEngine } from '../utils/soundEngine';
 
 function getTimeRemaining(targetIso) {
   const diff = Math.max(0, new Date(targetIso).getTime() - Date.now());
@@ -32,82 +30,10 @@ function StatIcon({ icon }) {
   }
 }
 
-function DraggableGlitchLetter({ char, gradientClass, phase }) {
-  const [hoverGlitch, setHoverGlitch] = useState(false);
-
-  function triggerGlitch() {
-    setHoverGlitch(true);
-    setTimeout(() => setHoverGlitch(false), 320);
-  }
-
-  const isGlitching = hoverGlitch || phase === 'glitch-out' || phase === 'glitch-in';
-  const isVanished = phase === 'at-cursor';
-
-  return (
-    <motion.span
-      drag
-      dragMomentum={false}
-      dragElastic={0}
-      onHoverStart={triggerGlitch}
-      onDragStart={() => {
-        triggerGlitch();
-        soundEngine.playBlip();
-      }}
-      onDragEnd={triggerGlitch}
-      whileHover={{ scale: 1.08 }}
-      whileDrag={{ scale: 1.15, zIndex: 40 }}
-      animate={{
-        opacity: isVanished ? 0 : 1,
-        scale: isVanished ? 0.5 : 1,
-      }}
-      transition={{ duration: 0.16 }}
-      className="relative inline-block cursor-grab active:cursor-grabbing select-none touch-none"
-    >
-      {/* Main Letter */}
-      <span
-        className={`relative z-10 inline-block ${gradientClass} ${
-          isGlitching ? 'spider-glitch-main' : ''
-        }`}
-      >
-        {char}
-      </span>
-
-      {/* Spider-Verse Sliced & Chromatic Distortion Layers */}
-      {isGlitching && (
-        <>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 text-[#00f0ff] opacity-95 spider-slice-top"
-          >
-            {char}
-          </span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 text-[#ff1e7a] opacity-95 spider-slice-mid"
-          >
-            {char}
-          </span>
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 text-[#ffe600] opacity-90 spider-slice-bot"
-          >
-            {char}
-          </span>
-        </>
-      )}
-    </motion.span>
-  );
-}
-
-export default function Hero({ mouse }) {
+export default function Hero() {
   const [timeLeft, setTimeLeft] = useState(() =>
     getTimeRemaining(EVENT_CONFIG.targetIsoDate)
   );
-  const [hauntedIndex, setHauntedIndex] = useState(0);
-  const [phase, setPhase] = useState('idle'); // 'idle' | 'glitch-out' | 'at-cursor' | 'glitch-in'
-
-  const topLetters = EVENT_CONFIG.heroTitleTop.split('');
-  const bottomLetters = EVENT_CONFIG.heroTitleBottom.split('');
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -116,71 +42,11 @@ export default function Hero({ mouse }) {
     return () => clearInterval(timer);
   }, []);
 
-  // One-by-one sequential letter glitch -> vanish -> appear at cursor -> return
-  useEffect(() => {
-    let t1, t2, t3;
-    const cycle = setInterval(() => {
-      setPhase('glitch-out');
-      t1 = setTimeout(() => setPhase('at-cursor'), 260);
-      t2 = setTimeout(() => setPhase('glitch-in'), 1150);
-      t3 = setTimeout(() => {
-        setPhase('idle');
-        setHauntedIndex((prev) => (prev + 1) % topLetters.length);
-      }, 1450);
-    }, 2800);
-
-    return () => {
-      clearInterval(cycle);
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-    };
-  }, [topLetters.length]);
-
-  const hauntedChar = topLetters[hauntedIndex];
-
   return (
     <section
       id="top"
       className="relative z-10 overflow-visible pt-7 pb-10 sm:pt-10 sm:pb-12"
     >
-      {/* Glitching Letter Appearing at User's Cursor */}
-      {phase === 'at-cursor' && mouse && (
-        <motion.div
-          initial={{ scale: 0.4, opacity: 0 }}
-          animate={{ scale: [0.6, 1.15, 1], opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="pointer-events-none fixed z-50 font-pixel text-4xl sm:text-5xl select-none"
-          style={{
-            left: mouse.x,
-            top: mouse.y,
-            transform: 'translate(-50%, -50%)',
-          }}
-        >
-          <span className="relative inline-block title-gradient-ember spider-glitch-main">
-            {hauntedChar}
-          </span>
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 text-[#00f0ff] opacity-95 spider-slice-top"
-          >
-            {hauntedChar}
-          </span>
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 text-[#ff1e7a] opacity-95 spider-slice-mid"
-          >
-            {hauntedChar}
-          </span>
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 text-[#ffe600] opacity-90 spider-slice-bot"
-          >
-            {hauntedChar}
-          </span>
-        </motion.div>
-      )}
-
       {/* Center Hero Stack — Exact Proportions */}
       <div className="mx-auto flex max-w-5xl flex-col items-center px-4 text-center">
         {/* Level Line */}
@@ -195,27 +61,13 @@ export default function Hero({ mouse }) {
           </span>
         </div>
 
-        {/* Interactive Draggable & Glitching Pixel Title */}
-        <h1 className="font-pixel leading-[1.08] tracking-[0.06em] select-none">
-          <span className="flex flex-wrap items-center justify-center text-[34px] sm:text-[64px] md:text-[76px]">
-            {topLetters.map((char, i) => (
-              <DraggableGlitchLetter
-                key={`top-${i}`}
-                char={char}
-                gradientClass="title-gradient-ember"
-                phase={i === hauntedIndex ? phase : 'idle'}
-              />
-            ))}
+        {/* Clean Crisp Pixel Title (No Glitch) */}
+        <h1 className="font-pixel leading-[1.12] tracking-[0.06em] select-none">
+          <span className="block text-[34px] sm:text-[64px] md:text-[76px] text-[#f5efe6] drop-shadow-[0_4px_0_#1a0a00]">
+            TECHATHON
           </span>
-          <span className="mt-2.5 sm:mt-3 flex flex-wrap items-center justify-center text-[28px] sm:text-[54px] md:text-[64px]">
-            {bottomLetters.map((char, i) => (
-              <DraggableGlitchLetter
-                key={`bot-${i}`}
-                char={char}
-                gradientClass="title-gradient-gold"
-                phase="idle"
-              />
-            ))}
+          <span className="mt-3 sm:mt-4 block text-[18px] sm:text-[32px] md:text-[38px] tracking-[0.14em] text-[#ff4d00] drop-shadow-[0_3px_0_#1a0a00]">
+            IGNITE THE ARENA
           </span>
         </h1>
 

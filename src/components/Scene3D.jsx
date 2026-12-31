@@ -593,10 +593,16 @@ export default function Scene3D({ mouse }) {
   }, []);
 
   return (
-    <div
-      ref={mountRef}
-      className="pointer-events-none fixed inset-0 z-0"
-      aria-hidden="true"
-    />
+    <>
+      <div
+        ref={mountRef}
+        className="pointer-events-none fixed inset-0 z-0"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none fixed inset-0 z-0 bg-black/60"
+        aria-hidden="true"
+      />
+    </>
   );
 }

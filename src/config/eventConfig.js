@@ -90,10 +90,11 @@ export const EVENT_CONFIG = {
       arenaLabel: 'TECH ARENA',
       title: 'Techno Quest',
       emoji: '🧠',
-      mode: 'Tech Challenge',
+      mode: 'Individual',
       platform: 'On-Campus',
       color: '#22d3ee',
-      summary: 'Put your tech trivia, logic, and rapid problem-solving instincts to the ultimate test.',
+      summary:
+        'An individual tech quiz featuring multiple exciting rounds on computing, AI, cybersecurity, gadgets, and futuristic technologies. Each round gets tougher, testing your knowledge and speed.\nTest your knowledge, think fast, answer correctly, and race against the clock!',
       tags: ['Quiz & Logic', 'Tech Trivia', 'On-Campus'],
       rules: [
         'Participants must carry a valid college ID card.',
@@ -136,6 +137,7 @@ export const EVENT_CONFIG = {
       rules: [
         'Design/layout prompt will be revealed on the spot.',
         'No pre-built templates or AI UI generators allowed.',
+        'Allowed: HTML, CSS, JS, online editors',
         'Submit final output within the allotted time limit.',
       ],
       judging: ['Visual Accuracy', 'Responsiveness', 'Clean Craft'],
@@ -150,7 +152,8 @@ export const EVENT_CONFIG = {
       mode: 'Debugging',
       platform: 'Provided PCs',
       color: '#22d3ee',
-      summary: 'Hunt down sneaky syntax, logic, and runtime bugs in broken codebases before the clock runs out.',
+      summary:
+        'Find the bugs. Fix the errors. Make the code work! Your challenge is to repair the given program without rewriting it from scratch',
       tags: ['Debugging', 'Speed', 'Code Fix'],
       rules: [
         'Fix the given buggy code snippets within the time limit.',
@@ -198,25 +201,6 @@ export const EVENT_CONFIG = {
       judging: ['Innovation', 'Feasibility', 'Impact & Presentation'],
       winner: 'Highest-scoring pitch evaluated by the Ideathon jury.',
     },
-    {
-      id: 'techathon',
-      arena: 'tech-arena',
-      arenaLabel: 'TECH ARENA',
-      title: 'Techathon',
-      emoji: '⚡',
-      mode: 'Team Event',
-      platform: 'Hackathon',
-      color: '#ff4d00',
-      summary: 'Build a working software or hardware prototype from scratch. Judged on execution and final pitch.',
-      tags: ['Prototype', 'Team Event', 'Pitch'],
-      rules: [
-        'Build an original software or hardware prototype during the event.',
-        'Open-source libraries and APIs are permitted.',
-        'Present a live demo and final pitch to the judging panel.',
-      ],
-      judging: ['Execution', 'Innovation', 'Final Pitch'],
-      winner: 'Top overall team evaluated on execution and pitch.',
-    },
 
     // FUN ARENA — Vibrant Magenta
     {
@@ -255,7 +239,8 @@ export const EVENT_CONFIG = {
       mode: 'Solo',
       platform: 'Campus Shoot',
       color: '#f472b6',
-      summary: 'Shoot and edit a 30–60 second vertical reel or short video capturing event highlights.',
+      summary:
+        'Shoot and edit a 30-60 second vertical reel on campus on a given theme. Copyright-free music only.',
       tags: ['Solo', '30–60 Secs', 'No Copyright Audio'],
       rules: [
         'Participation: Solo.',
@@ -366,11 +351,6 @@ export const EVENT_CONFIG = {
         'No Hacks/Cheats allowed.',
         'Map will be decided by the organizers.',
         'Points based on Kills and Placements.',
-      ],
-      scoring: [
-        '1st: 10 pts  |  2nd: 6 pts  |  3rd: 5 pts  |  4th: 4 pts',
-        '5th: 3 pts   |  6th: 2 pts  |  7th: 1 pt',
-        'Each Finish: +1 point',
       ],
       winner: 'Squad with the highest total placement and finish points.',
     },

@@ -12,6 +12,7 @@ import { soundEngine } from '../utils/soundEngine';
 import ArcadeGameSection from './ArcadeGameSection';
 import CrtRegisterButton from './CrtRegisterButton';
 import FlipCard from './FlipCard';
+import RegisterSection from './RegisterSection';
 import SponsorsStripSection from './SponsorsStripSection';
 import TcgCardFront from './TcgCardFront';
 
@@ -127,10 +128,7 @@ export default function Sections({ onSelectEvent }) {
                 <div className="flex h-full flex-col justify-between p-5 text-left">
                   <div className="overflow-y-auto pr-1 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span
-                        className="rounded-xs px-2 py-0.5 font-pixel text-[8px] text-black"
-                        style={{ backgroundColor: ev.color }}
-                      >
+                      <span className="rounded-xs bg-[#ff4d00] px-2 py-0.5 font-pixel text-[8px] text-[#050507]">
                         {ev.arenaLabel}
                       </span>
                       <span className="font-mono-tech text-[10px] text-[#ff9500]">
@@ -176,7 +174,7 @@ export default function Sections({ onSelectEvent }) {
 
                     {ev.scoring && (
                       <div className="pt-2.5 border-t border-white/10">
-                        <h4 className="flex items-center gap-1.5 font-cyber text-xs font-bold tracking-widest text-[#ffb74d]">
+                        <h4 className="flex items-center gap-1.5 font-cyber text-xs font-bold tracking-widest text-[#ff9500]">
                           <Trophy size={14} /> SCORING
                         </h4>
                         <div className="mt-2 space-y-1 font-mono-tech text-xs text-zinc-200">
@@ -329,6 +327,9 @@ export default function Sections({ onSelectEvent }) {
           })}
         </div>
       </section>
+
+      {/* 07. REGISTRATION */}
+      <RegisterSection />
 
       {/* INLINE ARCADE MINI-GAME */}
       <ArcadeGameSection />
